@@ -1,0 +1,14 @@
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+.env*
+*.csv
+*.tsv
+*.json
+*.docx
+*.xlsx
+*.apkg
+*.pdf
+*.zip
+private/

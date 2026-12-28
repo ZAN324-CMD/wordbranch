@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#156a56">
+<title>词枝 WordBranch · 单词学习</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="shade" data-do="menu"></div>
+<aside id="side">
+  <div class="brand"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#176950"/><path d="M13 32Q16 22 28 12M18 23Q21 21 19 14" stroke="#fff" stroke-width="2" fill="none"/><path fill="#d5f498" d="M21 20Q19 8 32 8Q32 20 21 20M17 24Q8 23 8 13Q19 13 17 24"/><path d="M17 26Q22 20 31 23Q25 32 17 26" fill="white"/></svg>WordBranch</div>
+  <div class="sideLabel">学习空间</div>
+  <nav>
+    <button data-page="learn"><i data-icon="grid"></i>单词学习</button>
+    <button data-page="quiz"><i data-icon="cards"></i>随机自测</button>
+    <button data-page="review"><i data-icon="repeat"></i>待复习<span id="pending"></span></button>
+    <button data-page="star"><i data-icon="star"></i>收藏夹</button>
+    <button data-page="stats"><i data-icon="stats"></i>学习统计</button>
+  </nav>
+  <div class="sideLabel between">我的词库<button data-do="import" aria-label="新建词库"><i data-icon="plus"></i></button></div>
+  <div id="books"></div>
+  <div class="bottom">
+    <button data-do="manage"><i data-icon="settings"></i>词库与数据管理</button>
+    <button data-do="help"><i data-icon="help"></i>使用指南</button>
+    <div id="saved" role="status"></div>
+  </div>
+</aside>
+<div class="workspace">
+  <header class="between">
+    <div class="row"><button id="hamb" data-do="menu" aria-label="展开菜单"><i data-icon="menu"></i></button><h1 id="heading">单词学习</h1></div>
+    <div class="row">
+      <button class="plain" data-do="theme" id="theme" title="切换明暗模式" aria-label="切换明暗模式"><i data-icon="moon"></i></button>
+      <button class="primary" data-do="import"><i data-icon="upload"></i>导入词库</button>
+    </div>
+  </header>
+  <main>
+    <section id="hero">
+      <div class="titlebox">
+        <button id="title" data-do="manage"></button>
+        <div id="metrics"></div>
+        <div class="bar"><div id="meter"></div></div>
+        <div class="between" id="counts"></div>
+      </div>
+      <button id="tree" data-do="help" aria-label="前缀辨认原理"></button>
+    </section>
+    <div id="controls">
+      <div class="between toolbar">
+        <div class="row" id="modes"></div>
+        <div class="row tools">
+          <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="搜索单词或释义" aria-label="搜索单词或释义"></label>
+          <button class="outline" data-do="filter" id="filter"><i data-icon="filter"></i>筛选</button>
+        </div>
+      </div>
+      <div id="letters"></div>
+      <div class="between subbar"><div class="row"><span id="result" aria-live="polite"></span><button data-do="legend" class="legend"><b>前缀</b>提示<i data-icon="help"></i></button></div><div class="row"><button id="hide" data-do="hide"></button><button id="test" data-page="quiz"><i data-icon="shuffle"></i>开始自测</button></div></div>
+    </div>
+    <section id="cards"></section>
+    <div class="row" id="pages"></div>
+    <section id="stats" hidden></section>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="between modalHead"><h2 id="dialogTitle"></h2><button data-do="close" aria-label="关闭"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="office.js"></script><script src="sample.js"></script><script src="app.js"></script>
+</body></html>
